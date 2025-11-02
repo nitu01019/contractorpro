@@ -1,65 +1,121 @@
-import Image from "next/image";
+"use client";
+import { useEffect } from "react";
+import { FaBuilding, FaTools, FaPaintRoller, FaBolt, FaUserTie } from "react-icons/fa";
 
-export default function Home() {
+export default function HomePage() {
+  useEffect(() => {
+    const sections = document.querySelectorAll(".fade-up");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.15 }
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* Header */}
+      <header className="main-header">
+        <h1 className="logo">Contractor<span>Pro</span></h1>
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#team">Team</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      {/* Hero */}
+      <section id="home" className="hero fade-up">
+        <div className="hero-text">
+          <h2>
+            Building <span className="highlight">Dreams</span> with Precision
+          </h2>
+          <p>
+            ContractorPro delivers professional construction, renovation, and maintenance
+            services — where craftsmanship meets technology.
           </p>
+          <div className="btn-group">
+            <button className="primary">Get a Quote</button>
+            <button className="outline">Explore More</button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* About */}
+      <section id="about" className="fade-up">
+        <h2>About Us</h2>
+        <p>
+          We are a team of skilled professionals transforming ideas into iconic spaces.
+          From modern architecture to rural infrastructure, we combine innovation,
+          trust, and engineering excellence.
+        </p>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="fade-up">
+        <h2>Our Services</h2>
+        <div className="cards">
+          {[
+            { icon: <FaBuilding />, title: "Construction" },
+            { icon: <FaTools />, title: "Maintenance" },
+            { icon: <FaPaintRoller />, title: "Interior Design" },
+            { icon: <FaBolt />, title: "Electrical Works" },
+          ].map((s, i) => (
+            <div className="card" key={i} style={{ animationDelay: `${i * 0.2}s` }}>
+              <div className="icon">{s.icon}</div>
+              <h3>{s.title}</h3>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Projects */}
+      <section id="projects" className="fade-up">
+        <h2>Highlighted Projects</h2>
+        <div className="cards">
+          {["Urban Heights", "Elite Residences", "City Plaza", "GreenTown Complex"].map((p, i) => (
+            <div className="card project" key={i}>
+              <h3>{p}</h3>
+              <p>Showcasing excellence, precision, and sustainable engineering.</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Team */}
+      <section id="team" className="fade-up">
+        <h2>Our Team</h2>
+        <div className="cards">
+          {["Nitish", "Abhiraj", "Vishal", "Barath"].map((n, i) => (
+            <div className="card" key={i}>
+              <div className="icon"><FaUserTie /></div>
+              <h3>{n}</h3>
+              <p>Project Specialist & Innovator</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="fade-up">
+        <h2>Contact Us</h2>
+        <div className="contact-form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Your Email" />
+          <textarea rows={4} placeholder="Your Message"></textarea>
+          <button className="primary">Send Message</button>
+        </div>
+      </section>
+
+      <footer>© 2025 ContractorPro — Designed by Nitish & Team</footer>
+    </>
   );
 }
